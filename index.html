@@ -7,11 +7,11 @@
 <meta name="description" content="What the Chakrir Form Fill Up extension saves, where it stays and how to delete it.">
 <link rel="icon" href="icon-128.png">
 <style>
-  /* The icon, at page size: a blank yellow form peels away and the same form lies under it, already filled in. */
+  /* The icon, at page size: a blank form peels away and the same form lies under it, already filled in. */
   @font-face { font-family: Anek; src: url(anek-bangla.woff2) format("woff2"); font-weight: 700; font-display: swap; }
   @property --d { syntax: "<length>"; inherits: true; initial-value: 0px; }
-  :root { color-scheme: light dark; --ink: #16331f; --yellow: #ffd346; --green: #1f6a39; --ground: #fff; --text: #1b211e; --head: #1f6a39; --mark: #ffe48a; }
-  @media (prefers-color-scheme: dark) { :root { --ground: #141d17; --text: #e7ece9; --head: #8fd6a6; --mark: #5c4a0c; } }
+  :root { color-scheme: light dark; --ink: #1f3a2c; --on-ink: #fff; --fold: linear-gradient(135deg, #fffdf6 20%, #dfe6e3 46%, #9db3b8 50%); --sheet: #d6e5ea; --button: #f3dc93; --green: #2d5f45; --ground: #fff; --text: #26302b; --head: #2d5f45; --mark: #f8edc4; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #dbe8ea; --on-ink: #17252b; --sheet: #263a43; --fold: linear-gradient(135deg, #5b737c 20%, #42575f 46%, #1c2c33 50%); --green: #24503a; --ground: #141b1d; --text: #e7ece9; --head: #8fd6a6; --mark: #4a4220; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--ground); color: var(--text); font: 1.0625rem/1.6 system-ui, sans-serif; }
   h1, h2, .say, button { font-family: Anek, system-ui, sans-serif; font-weight: 700; }
@@ -27,10 +27,10 @@
   .paper:not(.open):has(#fill:hover) { --d: 130px; transition-duration: .5s; }
   .paper > * { grid-column: 1; }
   .sheet { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; gap: 28px 64px; padding: 28px max(20px, 50vw - 34rem) 96px; }
-  .blank { background: var(--yellow); color: var(--ink); clip-path: polygon(calc(100% + 6000px) calc(100% - var(--d) - 6000px), calc(100% - var(--d) - 6000px) calc(100% + 6000px), calc(100% - var(--d) - 12000px) 100%, 100% calc(100% - var(--d) - 12000px)); }
+  .blank { background: var(--sheet); color: var(--ink); clip-path: polygon(calc(100% + 6000px) calc(100% - var(--d) - 6000px), calc(100% - var(--d) - 6000px) calc(100% + 6000px), calc(100% - var(--d) - 12000px) 100%, 100% calc(100% - var(--d) - 12000px)); }
   .filled { background: var(--green); color: #fff; }
-  .fold { pointer-events: none; filter: drop-shadow(-3px -3px 9px #0005); }
-  .fold::before { content: ""; position: absolute; right: 0; bottom: 0; width: var(--d); height: var(--d); background: linear-gradient(135deg, #fff6d8 20%, #f3dfa0 46%, #c9a94f 50%); clip-path: polygon(0 0, 100% 0, 0 100%); }
+  .fold { pointer-events: none; filter: drop-shadow(-2px -2px 8px #0003); }
+  .fold::before { content: ""; position: absolute; right: 0; bottom: 0; width: var(--d); height: var(--d); background: var(--fold); clip-path: polygon(0 0, 100% 0, 0 100%); }
   .say { margin: 0; font-size: clamp(2.5rem, 7.2vw, 4.75rem); line-height: 1.1; }
   .sheet [lang=en] { display: block; font: 400 1.0625rem/1.5 system-ui, sans-serif; }
   .sheet .say [lang=en] { margin-top: 10px; font-size: 1.125rem; }
@@ -38,15 +38,15 @@
   .sheet dl div { grid-template-columns: 7.5rem minmax(0, 1fr); }
   .sheet :is(dt, dd) { min-height: 48px; padding-top: 14px; line-height: 1.6; }
   .sheet dd { padding-inline: 4px; border-bottom: 2px solid; font-weight: 600; }
-  button { min-height: 60px; padding: 8px 26px; border: 0; border-radius: 6px; background: var(--ink); color: #fff; font-size: 1.375rem; line-height: 1.2; cursor: pointer; }
-  .filled button { background: var(--yellow); color: var(--ink); }
-  .filled p { margin: 0 0 14px; }
+  button { min-height: 60px; padding: 8px 26px; border: 0; border-radius: 6px; background: var(--ink); color: var(--on-ink); font-size: 1.375rem; line-height: 1.2; cursor: pointer; }
+  .filled button { background: var(--button); color: #1f3a2c; }
+  .do p { max-width: 30em; margin: 0 0 14px; }
   @media (min-width: 56rem) {
     .sheet { grid-template: auto 1fr / 1.1fr 1fr; padding-top: 56px; }
     .sheet dl { grid-column: 2; grid-row: 1 / span 2; }
   }
 
-  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; padding: 14px max(20px, 50vw - 34rem); background: var(--ink); color: #fff; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; padding: 14px max(20px, 50vw - 34rem); }
   h1 { flex: 1 1 18rem; margin: 0; font-size: 1.25rem; line-height: 1.3; }
   header a { padding: 6px 0; }
   article { max-width: 40rem; margin: 0 auto; padding: 48px 20px 8px; }
@@ -66,15 +66,17 @@
 </header>
 <section class="paper" lang="bn" aria-label="উদাহরণ">
   <div class="sheet filled" id="filled" inert>
-    <p class="say">সব ভরা। কোথাও পাঠানো হয়নি। <span lang="en">All filled in. Nothing was sent anywhere.</span></p>
+    <p class="say">ব্যস, হয়ে গেল। <span lang="en">There, done.</span></p>
     <dl><div><dt>নাম</dt><dd>রহিম উদ্দিন</dd></div><div><dt>পিতা</dt><dd>আব্দুল করিম</dd></div><div><dt>মাতা</dt><dd>আমেনা বেগম</dd></div><div><dt>জন্মতারিখ</dt><dd>১৭ মে ১৯৯০</dd></div><div><dt>এনআইডি</dt><dd>1234567890</dd></div><div><dt>মোবাইল</dt><dd>01700000000</dd></div><div><dt>জেলা</dt><dd>ঢাকা</dd></div></dl>
-    <div class="do"><p>তথ্য থাকে আপনার কম্পিউটারে। আমরা কিছু পাই না। ফর্মের তথ্যগুলো বানানো। <span lang="en">Your answers stay on your computer. We receive nothing. The details in this form are made up.</span></p>
+    <div class="do"><p>একবার লিখে রেখেছিলেন, তাই এবার আর লিখতে হলো না। সব আপনার কম্পিউটারেই আছে, আমরা কিছু পাই না। <span lang="en">You wrote it once, so you didn't have to write it again. It is all still on your computer. We receive nothing.</span></p>
+      <p>এই ফর্মের নাম-নম্বর বানানো। <span lang="en">The details in this form are made up.</span></p>
       <button type="button" id="again">আবার দেখুন <span lang="en">Show again</span></button></div>
   </div>
   <div class="sheet blank" id="blank">
-    <p class="say">একই তথ্য আর কতবার লিখবেন? <span lang="en">How many more times will you write the same answers?</span></p>
+    <p class="say">আবার সেই নাম, ঠিকানা, এনআইডি? <span lang="en">Name, address, NID. Again?</span></p>
     <dl><div><dt>নাম</dt><dd></dd></div><div><dt>পিতা</dt><dd></dd></div><div><dt>মাতা</dt><dd></dd></div><div><dt>জন্মতারিখ</dt><dd></dd></div><div><dt>এনআইডি</dt><dd></dd></div><div><dt>মোবাইল</dt><dd></dd></div><div><dt>জেলা</dt><dd></dd></div></dl>
-    <div class="do"><button type="button" id="fill" hidden>এই ফর্ম পূরণ করুন <span lang="en">Fill this form</span></button></div>
+    <div class="do"><p>প্রতিটা চাকরির ফর্মে ঘুরেফিরে একই জিনিস লিখতে হয়। <span lang="en">Every job form asks you for the same things.</span></p>
+      <button type="button" id="fill" hidden>এই ফর্ম পূরণ করুন <span lang="en">Fill this form</span></button></div>
   </div>
   <div class="fold"></div>
 </section>
@@ -82,72 +84,72 @@
 <article id="english" lang="en">
   <h2>Privacy policy for Chakrir Form Fill Up</h2>
   <p><a href="#bangla" lang="bn">বাংলায় পড়ুন</a></p>
-  <p>Effective 25 December 2026. This policy covers the Chrome extension Chakrir Form Fill Up. It is an independent tool, not made, approved or run by Teletalk Bangladesh Limited, the Government of Bangladesh or any other website it works on.</p>
-  <p>The extension saves your job application answers in Chrome on your computer, to fill your next form. <mark>We never receive them.</mark> There is no account, no advertising and no tracking.</p>
+  <p>This page explains what the Chrome extension Chakrir Form Fill Up does with your details. It applies from 25 December 2026. The extension is an independent tool. Teletalk Bangladesh Limited, the Government of Bangladesh and the other websites it works on did not make it, approve it or run it.</p>
+  <p>When you fill in a job application, the extension keeps your answers in Chrome on your own computer, so you don't have to type them all again next time. <mark>We never receive them.</mark> You don't need an account, and there are no ads and no tracking.</p>
   <h3>What it saves</h3>
-  <p><mark>Nothing is saved until you agree in the extension.</mark> After that it saves answers in three ways:</p>
+  <p><mark>It saves nothing until you click "I agree".</mark> After that, it saves your answers when:</p>
   <ul>
-    <li>on a Teletalk job application form (teletalk.com.bd), as you type, unless you turn auto-save off</li>
-    <li>on any other website, only when you click "Save this form"</li>
-    <li>from the PDF of an old Teletalk application, when you check it and click save</li>
+    <li>you fill in a Teletalk job form (teletalk.com.bd). It saves as you type, unless you turn auto-save off.</li>
+    <li>you click "Save this form" on any other website.</li>
+    <li>you give it the PDF of an old Teletalk application, check what it read, and click save.</li>
   </ul>
-  <p>The answers it can save are:</p>
+  <p>This is what it can save:</p>
   <dl>
     <div><dt>Names</dt><dd>yours, your parents' and your spouse's</dd></div>
     <div><dt>Personal</dt><dd>birth date, gender, religion, nationality and marital status</dd></div>
     <div><dt>ID numbers</dt><dd>national ID, birth registration and passport</dd></div>
     <div><dt>Contact</dt><dd>mobile number, email and addresses</dd></div>
     <div><dt>Education, jobs</dt><dd>only from Teletalk forms and PDFs</dd></div>
-    <div><dt>Quota</dt><dd>quota and departmental status, only from Teletalk forms and PDFs. A quota answer can reveal a disability, an ethnic minority or a family connection to the Liberation War.</dd></div>
+    <div><dt>Quota</dt><dd>quota and departmental status, only from Teletalk forms and PDFs. Take care with this one: a quota answer can show a disability, an ethnic minority background or a family link to the Liberation War.</dd></div>
   </dl>
-  <p>It also saves your settings and the time of the last save. On other websites it saves only fields it recognises from this list. It does not save passwords, card numbers, captcha answers, photos, signatures or the PDF itself, and it does not record which pages you visit.</p>
-  <h3>How it uses the data</h3>
-  <p>Only to fill the form on the page you are looking at when you click the fill button, and to show you what is saved. Outside teletalk.com.bd the extension cannot read a page until you click its icon there, and that access ends when you leave the website or close the tab.</p>
-  <h3>Where the data stays</h3>
-  <p>In Chrome's storage for this extension on your computer. The PDF is read on your computer too. <mark>The extension sends nothing to us or to anyone else, and we do not sell or share data.</mark> The website you fill a form on can read the answers in it, as it could if you typed them. Use the extension only on websites you trust with your details.</p>
+  <p>It also remembers your settings and when you last saved. On other websites it skips every field that isn't in this list. It does not save passwords, card numbers, captcha answers, photos, signatures or the PDF itself, and it keeps no record of the pages you visit.</p>
+  <h3>How it uses your answers</h3>
+  <p>For two things only: to fill the form in front of you when you click the fill button, and to show you what is saved. Outside teletalk.com.bd, the extension can't read a page until you click its icon there. When you leave that website or close the tab, it can't read it any more.</p>
+  <h3>Where your answers stay</h3>
+  <p>On your computer, in the extension's own storage in Chrome. PDFs are read on your computer too. <mark>The extension sends nothing to us or to anyone else, and we do not sell or share your data.</mark> Once a form is filled, the website it belongs to can read what is in it, just as if you had typed it yourself. So use the extension only on websites you trust.</p>
   <h3>Security</h3>
-  <p>The saved data is not separately encrypted. Anyone who can use your Chrome profile can see it. On a shared computer, delete it when you finish.</p>
-  <h3>How to delete it</h3>
-  <p>Click "Clear all saved data" in the extension to delete all saved answers. Removing the extension from Chrome deletes everything, including settings. Otherwise the data stays until you delete it. You can change an answer by typing a new one in a form.</p>
+  <p>The saved answers are not separately encrypted, so anyone who can use your Chrome profile can see them. If you are at a shop or on someone else's computer, delete them before you leave.</p>
+  <h3>How to delete them</h3>
+  <p>Click "Clear all saved data" in the extension and all your saved answers are gone. Removing the extension from Chrome deletes your settings as well. Until you do one of these, the answers stay. To correct an answer, type the new one in a form and save it.</p>
   <h3>Chrome Web Store policy</h3>
   <p>The use of information handled by this extension adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
-  <h3>Changes and contact</h3>
-  <p>If this policy changes, the new version appears on this page with a new date. If the extension starts to use data in a new way, it will ask you again first. For questions, use the Support tab of the extension's Chrome Web Store page. The publisher is named there. Please do not post personal data in a support message.</p>
+  <h3>Changes and questions</h3>
+  <p>If we change this policy, the new version will be on this page with a new date. If the extension ever needs to use your data in a new way, it will ask you first. For questions, write to us from the Support tab of the extension's Chrome Web Store page. You can see who publishes it there too. Please don't put personal details in your message.</p>
 </article>
 <article id="bangla" lang="bn">
   <h2>Chakrir Form Fill Up-এর গোপনীয়তা নীতি</h2>
   <p><a href="#english" lang="en">Read in English</a></p>
-  <p>কার্যকর: ২৫ ডিসেম্বর ২০২৬। এই নীতি Chakrir Form Fill Up ক্রোম এক্সটেনশনের জন্য। এটি একটি স্বাধীন টুল। টেলিটক বাংলাদেশ লিমিটেড, বাংলাদেশ সরকার বা অন্য কোনো ওয়েবসাইটের তৈরি, অনুমোদিত বা পরিচালিত নয়।</p>
-  <p>এক্সটেনশনটি আপনার চাকরির আবেদনের তথ্য আপনার কম্পিউটারের ক্রোমে সেভ করে, যাতে পরের ফর্ম পূরণ করা যায়। <mark>আমরা এই তথ্য কখনো পাই না।</mark> কোনো অ্যাকাউন্ট, বিজ্ঞাপন বা ট্র্যাকিং নেই।</p>
-  <h3>কী সেভ হয়</h3>
-  <p><mark>এক্সটেনশনে "রাজি আছি" চাপার আগে কিছু সেভ হয় না।</mark> এরপর তিনভাবে তথ্য সেভ হয়:</p>
+  <p>Chakrir Form Fill Up ক্রোম এক্সটেনশনটি আপনার তথ্য নিয়ে কী করে, এই পেজে সেটাই লেখা আছে। ২৫ ডিসেম্বর ২০২৬ থেকে এই নীতি কার্যকর। এক্সটেনশনটি স্বাধীনভাবে বানানো। টেলিটক বাংলাদেশ লিমিটেড, বাংলাদেশ সরকার বা যেসব ওয়েবসাইটে এটি কাজ করে, তারা কেউ এটি বানায়নি, অনুমোদন দেয়নি, চালায়ও না।</p>
+  <p>চাকরির ফর্মে আপনি যা লেখেন, এক্সটেনশনটি তা আপনার নিজের কম্পিউটারে, ক্রোমের ভেতরে রেখে দেয়। পরের ফর্মে তাই সব আবার লিখতে হয় না। <mark>আমরা এই তথ্য কখনো পাই না।</mark> কোনো অ্যাকাউন্ট খুলতে হয় না, বিজ্ঞাপন নেই, আপনার ওপর নজরদারিও নেই।</p>
+  <h3>কী কী সেভ হয়</h3>
+  <p><mark>আপনি "রাজি আছি" চাপার আগে কিছুই সেভ হয় না।</mark> এরপর তথ্য সেভ হয়:</p>
   <ul>
-    <li>টেলিটকের চাকরির ফর্মে (teletalk.com.bd) লেখার সময়, অটো-সেভ বন্ধ না করলে</li>
-    <li>অন্য যেকোনো ওয়েবসাইটে, শুধু "এই ফর্ম সেভ করুন" চাপলে</li>
-    <li>টেলিটকের আগের আবেদনের PDF থেকে, আপনি মিলিয়ে দেখে সেভ চাপলে</li>
+    <li>টেলিটকের চাকরির ফর্ম (teletalk.com.bd) পূরণ করার সময়। লিখতে লিখতেই সেভ হয়, না চাইলে অটো-সেভ বন্ধ রাখতে পারেন।</li>
+    <li>অন্য কোনো ওয়েবসাইটে "এই ফর্ম সেভ করুন" চাপলে।</li>
+    <li>টেলিটকের আগের আবেদনের PDF দিয়ে, লেখাগুলো মিলিয়ে দেখে সেভ চাপলে।</li>
   </ul>
-  <p>যেসব তথ্য সেভ হতে পারে:</p>
+  <p>যা যা সেভ হতে পারে:</p>
   <dl>
-    <div><dt>নাম</dt><dd>আপনার, মা-বাবার ও স্বামী বা স্ত্রীর</dd></div>
-    <div><dt>ব্যক্তিগত</dt><dd>জন্মতারিখ, লিঙ্গ, ধর্ম, জাতীয়তা ও বৈবাহিক অবস্থা</dd></div>
-    <div><dt>আইডি নম্বর</dt><dd>জাতীয় পরিচয়পত্র, জন্মনিবন্ধন ও পাসপোর্ট</dd></div>
-    <div><dt>যোগাযোগ</dt><dd>মোবাইল নম্বর, ইমেইল ও ঠিকানা</dd></div>
+    <div><dt>নাম</dt><dd>আপনার, মা-বাবার, স্বামী বা স্ত্রীর</dd></div>
+    <div><dt>ব্যক্তিগত</dt><dd>জন্মতারিখ, লিঙ্গ, ধর্ম, জাতীয়তা, বৈবাহিক অবস্থা</dd></div>
+    <div><dt>আইডি নম্বর</dt><dd>জাতীয় পরিচয়পত্র, জন্মনিবন্ধন, পাসপোর্ট</dd></div>
+    <div><dt>যোগাযোগ</dt><dd>মোবাইল নম্বর, ইমেইল, ঠিকানা</dd></div>
     <div><dt>শিক্ষা, চাকরি</dt><dd>শুধু টেলিটকের ফর্ম ও PDF থেকে</dd></div>
-    <div><dt>কোটা</dt><dd>কোটা ও বিভাগীয় অবস্থা, শুধু টেলিটকের ফর্ম ও PDF থেকে। কোটার উত্তর থেকে প্রতিবন্ধিতা, ক্ষুদ্র নৃগোষ্ঠী পরিচয় বা মুক্তিযোদ্ধা পরিবারের পরিচয় জানা যেতে পারে।</dd></div>
+    <div><dt>কোটা</dt><dd>কোটা ও বিভাগীয় অবস্থা, শুধু টেলিটকের ফর্ম ও PDF থেকে। এটা নিয়ে একটু সাবধান থাকবেন। কোটার উত্তর দেখে প্রতিবন্ধিতা, ক্ষুদ্র নৃগোষ্ঠী পরিচয় বা মুক্তিযোদ্ধা পরিবারের কথা জানা যেতে পারে।</dd></div>
   </dl>
-  <p>আপনার সেটিংস ও সর্বশেষ সেভের সময়ও সেভ হয়। অন্য ওয়েবসাইটে শুধু এই তালিকার চেনা ঘরগুলো সেভ হয়। পাসওয়ার্ড, কার্ড নম্বর, ক্যাপচা, ছবি, স্বাক্ষর বা PDF ফাইলটি সেভ হয় না। আপনি কোন পেজ দেখেন তা রেকর্ড করা হয় না।</p>
-  <h3>তথ্য কীভাবে ব্যবহার হয়</h3>
-  <p>শুধু আপনি পূরণ করার বোতাম চাপলে সামনে খোলা পেজের ফর্ম পূরণ করতে, এবং কী সেভ আছে তা আপনাকে দেখাতে। teletalk.com.bd ছাড়া অন্য কোনো পেজে আপনি আইকনে ক্লিক না করা পর্যন্ত এক্সটেনশন সেই পেজ পড়তে পারে না। ওয়েবসাইট ছাড়লে বা ট্যাব বন্ধ করলে সেই অনুমতি শেষ হয়।</p>
+  <p>আপনার সেটিংস আর শেষ কখন সেভ করেছেন, সেটাও মনে রাখে। অন্য ওয়েবসাইটে এই তালিকার বাইরের কোনো ঘর সেভ হয় না। পাসওয়ার্ড, কার্ড নম্বর, ক্যাপচা, ছবি, স্বাক্ষর বা PDF ফাইলটাও সেভ হয় না। আপনি কোন কোন পেজে যান, তার হিসাবও রাখা হয় না।</p>
+  <h3>তথ্য কী কাজে লাগে</h3>
+  <p>শুধু দুটি কাজে। আপনি পূরণ করার বোতাম চাপলে সামনের ফর্মটা ভরে দিতে, আর কী কী সেভ আছে তা আপনাকে দেখাতে। teletalk.com.bd ছাড়া অন্য কোনো পেজ এক্সটেনশনটি নিজে থেকে পড়তে পারে না, আগে সেখানে আপনাকে এর আইকনে ক্লিক করতে হয়। ওয়েবসাইট থেকে বেরিয়ে গেলে বা ট্যাব বন্ধ করলে আর পড়তে পারে না।</p>
   <h3>তথ্য কোথায় থাকে</h3>
-  <p>আপনার কম্পিউটারে, ক্রোমে এই এক্সটেনশনের স্টোরেজে। PDF-ও আপনার কম্পিউটারেই পড়া হয়। <mark>এক্সটেনশন আমাদের বা অন্য কারও কাছে কিছু পাঠায় না। আমরা তথ্য বিক্রি বা শেয়ার করি না।</mark> যে ওয়েবসাইটে ফর্ম পূরণ করেন সেটি ফর্মের তথ্য পড়তে পারে, নিজে লিখলেও যেমন পারত। শুধু বিশ্বস্ত ওয়েবসাইটে এক্সটেনশনটি ব্যবহার করুন।</p>
+  <p>আপনার কম্পিউটারেই, ক্রোমে এই এক্সটেনশনের নিজের জায়গায়। PDF-ও আপনার কম্পিউটারেই পড়া হয়। <mark>এক্সটেনশন আমাদের বা অন্য কারও কাছে কিছু পাঠায় না। আমরা আপনার তথ্য বিক্রি বা শেয়ার করি না।</mark> তবে ফর্ম পূরণ হয়ে গেলে সেই ওয়েবসাইট লেখাগুলো পড়তে পারে, নিজে হাতে লিখলেও যেমন পারত। তাই যে ওয়েবসাইটে ভরসা আছে, শুধু সেখানেই ব্যবহার করুন।</p>
   <h3>নিরাপত্তা</h3>
-  <p>সেভ করা তথ্য আলাদাভাবে এনক্রিপ্ট করা হয় না। যে আপনার ক্রোম প্রোফাইল ব্যবহার করতে পারে সে তথ্যগুলো দেখতে পারবে। অন্যের বা দোকানের কম্পিউটারে কাজ শেষে তথ্য মুছে ফেলুন।</p>
+  <p>সেভ করা তথ্য আলাদাভাবে এনক্রিপ্ট করা থাকে না। তাই আপনার ক্রোম প্রোফাইল যে ব্যবহার করতে পারে, সে তথ্যগুলো দেখতেও পারে। দোকানের বা অন্য কারও কম্পিউটারে কাজ করলে ওঠার আগে সব মুছে দিন।</p>
   <h3>কীভাবে মুছবেন</h3>
-  <p>এক্সটেনশনে "সব তথ্য মুছুন" চাপলে সেভ করা সব উত্তর মুছে যায়। ক্রোম থেকে এক্সটেনশন সরিয়ে দিলে সেটিংসসহ সবকিছু মুছে যায়। না মোছা পর্যন্ত তথ্য থাকে। ফর্মে নতুন উত্তর লিখলে আগেরটি বদলে যায়।</p>
+  <p>এক্সটেনশনে "সব তথ্য মুছুন" চাপলে সেভ করা সব উত্তর মুছে যায়। ক্রোম থেকে এক্সটেনশন সরিয়ে দিলে সেটিংসও মুছে যায়। এর কোনোটা না করা পর্যন্ত তথ্য থেকে যায়। কোনো উত্তর ভুল থাকলে ফর্মে ঠিকটা লিখে সেভ করুন, আগেরটা বদলে যাবে।</p>
   <h3>ক্রোম ওয়েব স্টোরের নীতি</h3>
   <p>এই এক্সটেনশনে তথ্যের ব্যবহার Limited Use শর্তসহ Chrome Web Store User Data Policy মেনে চলে।</p>
-  <h3>পরিবর্তন ও যোগাযোগ</h3>
-  <p>নীতি বদলালে নতুন তারিখসহ এই পেজেই দেওয়া হবে। তথ্য নতুনভাবে ব্যবহার করতে হলে এক্সটেনশন আগে আবার আপনার অনুমতি নেবে। প্রশ্ন থাকলে ক্রোম ওয়েব স্টোরে এক্সটেনশনের Support ট্যাব ব্যবহার করুন। প্রকাশকের নাম সেখানেই আছে। সাপোর্ট মেসেজে ব্যক্তিগত তথ্য লিখবেন না।</p>
+  <h3>পরিবর্তন ও প্রশ্ন</h3>
+  <p>নীতি বদলালে নতুন তারিখ দিয়ে এই পেজেই জানানো হবে। আপনার তথ্য নতুন কোনো কাজে লাগাতে হলে এক্সটেনশন আগে আপনাকে জিজ্ঞেস করবে। প্রশ্ন থাকলে ক্রোম ওয়েব স্টোরে এক্সটেনশনের Support ট্যাব থেকে লিখুন। কে এটি প্রকাশ করেছে, সেটাও সেখানে দেখতে পাবেন। মেসেজে নিজের ব্যক্তিগত তথ্য লিখবেন না।</p>
 </article>
 </main>
 <script>
