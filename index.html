@@ -54,15 +54,20 @@
   article h2 { margin: 0 0 14px; color: var(--head); font-size: 2rem; line-height: 1.2; }
   h3 { margin: 28px 0 4px; color: var(--head); font-size: 1.125rem; }
   ul { padding-left: 1.2em; }
+  footer { padding: 44px max(20px, 50vw - 18.75rem) 52px; background: var(--sheet); color: var(--ink); }
+  footer p { max-width: 34rem; margin: 0 0 16px; }
+  footer .by { margin-bottom: 6px; font: 700 1.75rem/1.25 Anek, system-ui, sans-serif; }
+  footer [lang=en] { display: block; }
+  footer a { display: inline-block; padding: 6px 0; font-weight: 600; }
   mark { padding: 1px 3px; margin: 0 -3px; background: var(--mark); color: inherit; box-decoration-break: clone; }
   @media (prefers-reduced-motion: reduce) { .paper { transition: none !important; } }
-  @media print { .paper, header a { display: none; } header { padding: 0; background: none; color: inherit; } }
+  @media print { .paper, header a, footer { display: none; } header { padding: 0; background: none; color: inherit; } }
 </style>
 </head>
 <body>
 <header>
   <h1>Chakrir Form Fill Up: privacy policy</h1>
-  <a href="#english">Read the policy</a> <a href="#bangla" lang="bn">নীতি পড়ুন</a>
+  <a href="#english">Read the policy</a> <a href="#bangla" lang="bn">নীতি পড়ুন</a> <a href="https://istech.netlify.app/">IS-TECH</a>
 </header>
 <section class="paper" lang="bn" aria-label="উদাহরণ">
   <div class="sheet filled" id="filled" inert>
@@ -152,6 +157,11 @@
   <p>নীতি বদলালে নতুন তারিখ দিয়ে এই পেজেই জানানো হবে। আপনার তথ্য নতুন কোনো কাজে লাগাতে হলে এক্সটেনশন আগে আপনাকে জিজ্ঞেস করবে। প্রশ্ন থাকলে ক্রোম ওয়েব স্টোরে এক্সটেনশনের Support ট্যাব থেকে লিখুন। কে এটি প্রকাশ করেছে, সেটাও সেখানে দেখতে পাবেন। মেসেজে নিজের ব্যক্তিগত তথ্য লিখবেন না।</p>
 </article>
 </main>
+<footer lang="bn">
+  <p class="by">Chakrir Form Fill Up বানিয়েছে IS-TECH</p>
+  <p>আমরা মোবাইল অ্যাপ, ওয়েবসাইট আর ব্যবসার সফটওয়্যার বানাই। আপনারও কিছু বানানোর থাকলে কথা বলতে পারেন। <span lang="en">IS-TECH makes this extension. We also build mobile apps, websites and business software. If you need something built, talk to us.</span></p>
+  <a href="https://istech.netlify.app/">IS-TECH-এর ওয়েবসাইট দেখুন <span lang="en">Visit the IS-TECH website</span></a>
+</footer>
 <script>
   const paper = document.querySelector('.paper'), blank = document.getElementById('blank'), filled = document.getElementById('filled');
   const fill = document.getElementById('fill'), again = document.getElementById('again');
