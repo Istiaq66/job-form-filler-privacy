@@ -7,58 +7,29 @@
 <meta name="description" content="What the Chakrir Form Fill Up extension saves, where it stays and how to delete it.">
 <link rel="icon" href="icon-128.png">
 <style>
-  /* Laid out like Teletalk's Applicant's Copy: tinted title bands over two columns, "label : answer" rows. */
-  :root { color-scheme: light dark; --bg: #fff; --text: #1b211e; --muted: #56615b; --line: #d9dfdb; --band: #d5e9da; --on-band: #14532d; --top: #166534; --on-top: #fff; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #1a1e1c; --text: #e7ece9; --muted: #a8b3ad; --line: #343b37; --band: #21392b; --on-band: #a9dfbb; --top: #14301f; --on-top: #e7f5eb; } }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 system-ui, sans-serif; }
-  header { padding: 28px max(20px, 50vw - 36rem); background: var(--top); color: var(--on-top); }
-  header div { display: flex; align-items: center; gap: 16px; }
-  h1 { margin: 0; font-size: clamp(1.625rem, 5vw, 2.5rem); line-height: 1.15; }
-  h1 span { display: block; margin-top: 4px; font-size: 1.0625rem; font-weight: 400; }
-  nav { display: flex; gap: 24px; margin-top: 12px; }
-  header img { margin-left: -8px; }
-  nav a { padding: 10px 0; color: inherit; }
-  a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-  main { max-width: 72rem; margin: 0 auto; padding-bottom: 48px; }
-  section > div { padding: 0 20px 28px; }
-  h2 { margin: 28px 0 8px; font-size: 1.375rem; line-height: 1.3; }
-  h3 { margin: 0 -20px 16px; padding: 7px 20px; background: var(--band); color: var(--on-band); font-size: 1.0625rem; }
-  p, ul { max-width: 38em; margin: 0 0 14px; }
+  /* A plain document on purpose. The "label : answer" rows are the ones on Teletalk's Applicant's Copy. */
+  :root { color-scheme: light dark; }
+  body { max-width: 40rem; margin: 0 auto; padding: 24px 20px 64px; font: 1.0625rem/1.6 system-ui, sans-serif; }
+  h1 { margin: 0 0 12px; font-size: 1.625rem; line-height: 1.3; }
+  h2 { margin: 28px 0 4px; font-size: 1.0625rem; }
+  p, ul, dl { margin: 0 0 12px; }
   ul { padding-left: 1.2em; }
-  .intro p { color: var(--muted); }
-  .short p { font-size: 1.25rem; line-height: 1.5; }
-  dl { margin: 0 0 16px; border-bottom: 1px solid var(--line); }
-  dl div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
-  dt { display: flex; justify-content: space-between; color: var(--muted); }
+  article + article { margin-top: 48px; padding-top: 32px; border-top: 1px solid; }
+  dl div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 12px; }
+  dt { display: flex; justify-content: space-between; }
   dt::after { content: ":"; }
   dd { margin: 0; }
-  @media (min-width: 56rem) {
-    nav { display: none; }
-    main { display: grid; grid-template-columns: 1fr 1fr; }
-    section { display: grid; grid-row: 1 / span 9; grid-template-rows: subgrid; align-content: start; }
-    section + section > div { border-left: 1px solid var(--line); }
-  }
-  @media print { header { background: none; color: inherit; } nav { display: none; } }
+  a { color: inherit; }
 </style>
 </head>
 <body>
-<header>
-  <div><img src="icon-128.png" width="64" height="64" alt=""><h1>Chakrir Form Fill Up <span>Privacy policy, <span lang="bn" style="display:inline">গোপনীয়তা নীতি</span></span></h1></div>
-  <nav aria-label="Language"><a href="#english">English</a> <a href="#bangla" lang="bn">বাংলা</a></nav>
-</header>
 <main>
-<section id="english" lang="en" aria-labelledby="english-title">
-<div class="intro">
-  <h2 id="english-title">Privacy policy for Chakrir Form Fill Up</h2>
+<article id="english" lang="en">
+  <h1>Privacy policy for Chakrir Form Fill Up</h1>
+  <p><a href="#bangla" lang="bn">বাংলায় পড়ুন</a></p>
   <p>Effective 25 December 2026. This policy covers the Chrome extension Chakrir Form Fill Up. It is an independent tool, not made, approved or run by Teletalk Bangladesh Limited, the Government of Bangladesh or any other website it works on.</p>
-</div>
-<div class=short>
-  <h3>In short</h2>
-  <p>The extension saves your job application answers in Chrome on your computer, to fill your next form. We never receive them. There is no account, no server, no advertising and no tracking.</p>
-</div>
-<div>
-  <h3>What it saves</h2>
+  <p>The extension saves your job application answers in Chrome on your computer, to fill your next form. We never receive them. There is no account, no advertising and no tracking.</p>
+  <h2>What it saves</h2>
   <p>Nothing is saved until you agree in the extension. After that it saves answers in three ways:</p>
   <ul>
     <li>on a Teletalk job application form (teletalk.com.bd), as you type, unless you turn auto-save off</li>
@@ -75,43 +46,25 @@
     <div><dt>Quota</dt><dd>quota and departmental status, only from Teletalk forms and PDFs. A quota answer can reveal a disability, an ethnic minority or a family connection to the Liberation War.</dd></div>
   </dl>
   <p>It also saves your settings and the time of the last save. On other websites it saves only fields it recognises from this list. It does not save passwords, card numbers, captcha answers, photos, signatures or the PDF itself, and it does not record which pages you visit.</p>
-</div>
-<div>
-  <h3>How it uses the data</h2>
+  <h2>How it uses the data</h2>
   <p>Only to fill the form on the page you are looking at when you click the fill button, and to show you what is saved. Outside teletalk.com.bd the extension cannot read a page until you click its icon there, and that access ends when you leave the website or close the tab.</p>
-</div>
-<div>
-  <h3>Where the data stays</h2>
+  <h2>Where the data stays</h2>
   <p>In Chrome's storage for this extension on your computer. The PDF is read on your computer too. The extension sends nothing to us or to anyone else, and we do not sell or share data. The website you fill a form on can read the answers in it, as it could if you typed them. Use the extension only on websites you trust with your details.</p>
-</div>
-<div>
-  <h3>Security</h2>
+  <h2>Security</h2>
   <p>The saved data is not separately encrypted. Anyone who can use your Chrome profile can see it. On a shared computer, delete it when you finish.</p>
-</div>
-<div>
-  <h3>How to delete it</h2>
+  <h2>How to delete it</h2>
   <p>Click "Clear all saved data" in the extension to delete all saved answers. Removing the extension from Chrome deletes everything, including settings. Otherwise the data stays until you delete it. You can change an answer by typing a new one in a form.</p>
-</div>
-<div>
-  <h3>Chrome Web Store policy</h2>
+  <h2>Chrome Web Store policy</h2>
   <p>The use of information handled by this extension adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
-</div>
-<div>
-  <h3>Changes and contact</h2>
+  <h2>Changes and contact</h2>
   <p>If this policy changes, the new version appears on this page with a new date. If the extension starts to use data in a new way, it will ask you again first. For questions, use the Support tab of the extension's Chrome Web Store page. The publisher is named there. Please do not post personal data in a support message.</p>
-</div>
-</section>
-<section id="bangla" lang="bn" aria-labelledby="bangla-title">
-<div class="intro">
-  <h2 id="bangla-title">Chakrir Form Fill Up-এর গোপনীয়তা নীতি</h2>
+</article>
+<article id="bangla" lang="bn">
+  <h1>Chakrir Form Fill Up-এর গোপনীয়তা নীতি</h1>
+  <p><a href="#english" lang="en">Read in English</a></p>
   <p>কার্যকর: ২৫ ডিসেম্বর ২০২৬। এই নীতি Chakrir Form Fill Up ক্রোম এক্সটেনশনের জন্য। এটি একটি স্বাধীন টুল। টেলিটক বাংলাদেশ লিমিটেড, বাংলাদেশ সরকার বা অন্য কোনো ওয়েবসাইটের তৈরি, অনুমোদিত বা পরিচালিত নয়।</p>
-</div>
-<div class=short>
-  <h3>সংক্ষেপে</h2>
-  <p>এক্সটেনশনটি আপনার চাকরির আবেদনের তথ্য আপনার কম্পিউটারের ক্রোমে সেভ করে, যাতে পরের ফর্ম পূরণ করা যায়। আমরা এই তথ্য কখনো পাই না। কোনো অ্যাকাউন্ট, সার্ভার, বিজ্ঞাপন বা ট্র্যাকিং নেই।</p>
-</div>
-<div>
-  <h3>কী সেভ হয়</h2>
+  <p>এক্সটেনশনটি আপনার চাকরির আবেদনের তথ্য আপনার কম্পিউটারের ক্রোমে সেভ করে, যাতে পরের ফর্ম পূরণ করা যায়। আমরা এই তথ্য কখনো পাই না। কোনো অ্যাকাউন্ট, বিজ্ঞাপন বা ট্র্যাকিং নেই।</p>
+  <h2>কী সেভ হয়</h2>
   <p>এক্সটেনশনে "রাজি আছি" চাপার আগে কিছু সেভ হয় না। এরপর তিনভাবে তথ্য সেভ হয়:</p>
   <ul>
     <li>টেলিটকের চাকরির ফর্মে (teletalk.com.bd) লেখার সময়, অটো-সেভ বন্ধ না করলে</li>
@@ -128,32 +81,19 @@
     <div><dt>কোটা</dt><dd>কোটা ও বিভাগীয় অবস্থা, শুধু টেলিটকের ফর্ম ও PDF থেকে। কোটার উত্তর থেকে প্রতিবন্ধিতা, ক্ষুদ্র নৃগোষ্ঠী পরিচয় বা মুক্তিযোদ্ধা পরিবারের পরিচয় জানা যেতে পারে।</dd></div>
   </dl>
   <p>আপনার সেটিংস ও সর্বশেষ সেভের সময়ও সেভ হয়। অন্য ওয়েবসাইটে শুধু এই তালিকার চেনা ঘরগুলো সেভ হয়। পাসওয়ার্ড, কার্ড নম্বর, ক্যাপচা, ছবি, স্বাক্ষর বা PDF ফাইলটি সেভ হয় না। আপনি কোন পেজ দেখেন তা রেকর্ড করা হয় না।</p>
-</div>
-<div>
-  <h3>তথ্য কীভাবে ব্যবহার হয়</h2>
+  <h2>তথ্য কীভাবে ব্যবহার হয়</h2>
   <p>শুধু আপনি পূরণ করার বোতাম চাপলে সামনে খোলা পেজের ফর্ম পূরণ করতে, এবং কী সেভ আছে তা আপনাকে দেখাতে। teletalk.com.bd ছাড়া অন্য কোনো পেজে আপনি আইকনে ক্লিক না করা পর্যন্ত এক্সটেনশন সেই পেজ পড়তে পারে না। ওয়েবসাইট ছাড়লে বা ট্যাব বন্ধ করলে সেই অনুমতি শেষ হয়।</p>
-</div>
-<div>
-  <h3>তথ্য কোথায় থাকে</h2>
+  <h2>তথ্য কোথায় থাকে</h2>
   <p>আপনার কম্পিউটারে, ক্রোমে এই এক্সটেনশনের স্টোরেজে। PDF-ও আপনার কম্পিউটারেই পড়া হয়। এক্সটেনশন আমাদের বা অন্য কারও কাছে কিছু পাঠায় না। আমরা তথ্য বিক্রি বা শেয়ার করি না। যে ওয়েবসাইটে ফর্ম পূরণ করেন সেটি ফর্মের তথ্য পড়তে পারে, নিজে লিখলেও যেমন পারত। শুধু বিশ্বস্ত ওয়েবসাইটে এক্সটেনশনটি ব্যবহার করুন।</p>
-</div>
-<div>
-  <h3>নিরাপত্তা</h2>
+  <h2>নিরাপত্তা</h2>
   <p>সেভ করা তথ্য আলাদাভাবে এনক্রিপ্ট করা হয় না। যে আপনার ক্রোম প্রোফাইল ব্যবহার করতে পারে সে তথ্যগুলো দেখতে পারবে। অন্যের বা দোকানের কম্পিউটারে কাজ শেষে তথ্য মুছে ফেলুন।</p>
-</div>
-<div>
-  <h3>কীভাবে মুছবেন</h2>
+  <h2>কীভাবে মুছবেন</h2>
   <p>এক্সটেনশনে "সব তথ্য মুছুন" চাপলে সেভ করা সব উত্তর মুছে যায়। ক্রোম থেকে এক্সটেনশন সরিয়ে দিলে সেটিংসসহ সবকিছু মুছে যায়। না মোছা পর্যন্ত তথ্য থাকে। ফর্মে নতুন উত্তর লিখলে আগেরটি বদলে যায়।</p>
-</div>
-<div>
-  <h3>ক্রোম ওয়েব স্টোরের নীতি</h2>
+  <h2>ক্রোম ওয়েব স্টোরের নীতি</h2>
   <p>এই এক্সটেনশনে তথ্যের ব্যবহার Limited Use শর্তসহ Chrome Web Store User Data Policy মেনে চলে।</p>
-</div>
-<div>
-  <h3>পরিবর্তন ও যোগাযোগ</h2>
+  <h2>পরিবর্তন ও যোগাযোগ</h2>
   <p>নীতি বদলালে নতুন তারিখসহ এই পেজেই দেওয়া হবে। তথ্য নতুনভাবে ব্যবহার করতে হলে এক্সটেনশন আগে আবার আপনার অনুমতি নেবে। প্রশ্ন থাকলে ক্রোম ওয়েব স্টোরে এক্সটেনশনের Support ট্যাব ব্যবহার করুন। প্রকাশকের নাম সেখানেই আছে। সাপোর্ট মেসেজে ব্যক্তিগত তথ্য লিখবেন না।</p>
-</div>
-</section>
+</article>
 </main>
 </body>
 </html>
